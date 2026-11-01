@@ -1,6 +1,7 @@
 # Explicitly ignore all generated Maigret target scan reports
 reports/report_*.json
 reports/*.json
+*.txt
 
 # Python Environment & Cache
 __pycache__/

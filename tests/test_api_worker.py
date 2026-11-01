@@ -1,9 +1,8 @@
 import pytest
+from api.main import ScanRequest
 from hypothesis import given
 from hypothesis import strategies as st
 from pydantic import ValidationError
-
-from api.main import ScanRequest
 
 
 @given(st.text())
