@@ -1,0 +1,9 @@
+uvx ty check 
+7 Ty diagnostics remain due to Django ORM typing limitations 
+(migrations, _meta, and reverse relationships). 
+No functional issues detected. 
+Deferred for future investigation.#
+----------------------------------------------------------------------
+
+need to update the pytest coverage
+do roadmap features as well.

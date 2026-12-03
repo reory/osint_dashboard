@@ -1,5 +1,7 @@
-"""Async FastAPI service that runs Maigret username scans in the background
-and sends results/status updates back to a Django backend via webhooks."""
+"""
+Async FastAPI service that runs Maigret username scans in the background
+and sends results/status updates back to a Django backend via webhooks.
+"""
 
 import json
 import logging
@@ -18,6 +20,8 @@ logger = logging.getLogger("api_engine")
 
 
 class ScanRequest(BaseModel):
+    """Define the request payload for an OSINT scan."""
+
     username: str = Field(..., min_length=1)
     search_id: int = Field(..., gt=0)
 

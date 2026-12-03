@@ -12,9 +12,7 @@
 ![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
 ![Uvicorn](https://img.shields.io/badge/uvicorn-2094f3?style=for-the-badge&logo=uvicorn&logoColor=white)
 
-A powerful, full-stack Open Source Intelligence (OSINT) workstation that automates username footprinting across the web. The platform utilises an asynchronous decoupled architecture to execute background investigations, stream network telemetry, and compile raw data into a clean, human-readable visual intelligence dossier.
-
-The project combines Django, FastAPI, SQLite, and the Maigret framework to automate profile discovery, process results asynchronously, and present findings through a structured dashboard experience.
+A full-stack Open Source Intelligence (OSINT) The application uses Maigret to search for publicly available username profiles and presents the results in a Django dashboard. Searches are processed asynchronously through a FastAPI service and stored for later review.
 
 ---
 
@@ -24,11 +22,11 @@ The project combines Django, FastAPI, SQLite, and the Maigret framework to autom
 - [Screenshots](#-screenshots)
 - [Key Features](#-key-features)
 - [Project Structure](#-project-structure)
-- [Installation & Setup](#-installation--setup)
+- [Installation & Setup](#️-installation--setup)
 - [How To Run A Search](#-how-to-run-a-search)
 - [Testing](#-testing)
 - [Tech Stack](#-tech-stack)
-- [Roadmap](#-roadmap)
+- [Roadmap Features](#️-roadmap-features)
 
 ---
 
@@ -44,27 +42,35 @@ The application demonstrates asynchronous task processing, multi-service communi
 
 ## 📸 Screenshots
 
+### Search Dashboard
+
+- Launch new username investigations, review search history, and access completed profile reports from a single interface.
 ![main dashboard1](screenshots/dashboard1.png)
+
+### Profile Discovery Results
+
+View discovered profiles, account metadata, profile summaries, and direct links to matching platforms.
 ![view discovered profiles1](screenshots/dashboard2.png)
-![main dashboard2](screenshots/dashboard3.png)
-![view discovered profiles2](screenshots/dashboard4.png)
 
 ---
 
 ## 🚀 Key Features
-- **Decoupled Architecture:** Utilises a Django web user interface backed by a high-performance, asynchronous FastAPI scanning engine.
-- **Automated Username Discovery:** Leverages `Maigret` via robust CLI execution pipelines to scan across 100+ top platforms simultaneously.
-- **Windows-Hardened Pipelines:** Built-in environment encoding overrides to completely prevent terminal-pipe string glitches (`UnicodeDecodeError`).
-- **Disk-Reader File Syncing:** Bypasses buggy network webhooks on local machines by dynamically mapping and analysing raw JSON report footprints right off the disk.
-- **Profile Reports:** Automatically extracts profile imagery, user bios, tags, location vectors, and platform metrics from raw nested data streams.
+
+- **Decoupled Architecture:** Uses a Django frontend with a separate FastAPI scanning service.
+- **Automated Username Discovery:** Leverages Maigret to automate username discovery across hundreds of supported platforms.
+- **Windows-Hardened Pipelines:** Handles common Windows encoding issues when processing Maigret output.
+- **Local File Processing:**
+Reads generated Maigret reports directly from disk and imports the results into the dashboard.
+- **Profile Reports:** Extracts profile information such as images, biographies, locations, and platform metadata from Maigret reports.
 
 ---
 
 ## 📂 Project Structure
-```python
+
+```plaintext
 osint_dashboard/
 │
-├── api/                       # FASTAPI ASYNC SCANNING ENGINE
+├── api/                       # FastAPI scanning service
 │   ├── main.py                # Core background worker & Pydantic request models
 │   └── requirements.txt       # Engine specific dependencies (fastapi, pydantic, uvicorn)
 │
@@ -74,7 +80,7 @@ osint_dashboard/
 │   │   ├── settings.py
 │   │   └── urls.py
 │   │
-│   └── scanner/               # WEB DASHBOARD APPLICATION INTERFACE
+│   └── scanner/               # Dashboard application
 │       ├── models.py          # Database schema (TargetSearch tracking, DiscoveredProfile)
 │       ├── views.py           # Human-readable JSON engine logic & web handlers
 │       ├── urls.py            # App routing paths
@@ -93,47 +99,72 @@ osint_dashboard/
 
 ---
 
-# 🛠️ Installation & Setup
+## 🛠️ Installation & Setup
+
 ### Prerequisites
-Python 3.11+ installed (Verified stable on Python 3.13)
+
+- Python 3.12+
+- uv package manager
 
 ```bash
 git clone https://github.com/reory/osint_dashboard.git
 cd osint_dashboard
 ```
 
+### Create a Virtual Environment
+
 ```Bash
-# Windows OS (PowerShell / Command Prompt access)
-cd api
-pip install -r requirements.txt
+uv venv.venv
 ```
-### In the terminal input
+
+### Activate the Virtual Environment
+
 ```bash
-uvicorn api.main:app --host 127.0.0.1 --port 8001 --reload
+# Windows (PowerShell / Command Prompt access)
+.venv\Scripts\activate
 ```
-- The background scanner is now operational on port 8001.
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+```
+### Install Dependencies
+
+```bash
+uv sync
+```
+
+### In the terminal input
+
+- Running the service in terminal 1
+
+```bash
+uv run uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
+```
 
 ### Configure the Django Web UI Front-End
-Open a second terminal window, navigate to your core project directory, prepare your database migrations, and activate the server:
+
+Open a second terminal window, navigate to your core project directory, prepare your database migrations, and activate the Django server:
 
 ```Bash
-cd core
-python manage.py makemigrations
-python manage.py migrate
-python manage.py runserver 127.0.0.1:8000
+uv python manage.py makemigrations
+uv python manage.py migrate
+uv python manage.py runserver 127.0.0.1:8000
 ```
+
 - The web front-end interface is now operational on port 8000.
 
 ---
 
 ## 🎯 How To Run A Search
+
 - Fire up your web browser and open http://127.0.0.1:8000/.
 
-- Input a target username (e.g., reory35) into the dashboard form search bar and click Initiate Scout Search.
+- Enter a username (for example, reory35) and click Start Search.
 
 - The dashboard UI logs the status as pending and immediately pushes the workload to the FastAPI worker via a background thread.
 
-- Once the scan is marked complete, click View Intelligence Feeds to pull the disk-parsed visual dossier straight into view.
+- Once the scan is marked complete, click `View Discovered Profiles` to pull the disk-parsed visual information straight into view.
 
 ---
 
@@ -142,7 +173,7 @@ python manage.py runserver 127.0.0.1:8000
 Run all tests:
 
 ```bash
-pytest
+uv run pytest
 ```
 The test suite validates:
 
@@ -152,7 +183,11 @@ The test suite validates:
 - Data parsing workflows
 
 ---
+
 ## 🏭 Tech Stack 
+
+### UV
+- Modern Python package and environment management.
 
 ### Django 
 - Frontend dashboard and data presentation.
@@ -173,13 +208,13 @@ The test suite validates:
 
 ## 🛣️ Roadmap Features
 
+- [ ] Advanced result filtering
+- [ ] Search history dashboard
 - [ ] PDF report exports
-- [ ] Interactive network visualisations
+- [ ] Username comparison mode
 - [ ] Email and domain enrichment modules
 - [ ] Avatar similarity analysis
-- [ ] Search history dashboard
-- [ ] Advanced result filtering
-- [ ] Username comparison mode
+- [ ] Interactive network visualisations
 - [ ] Scheduled background scans
 - [ ] Change detection and profile monitoring
 

@@ -1,0 +1,42 @@
+[project]
+name = "osint-dashboard"
+version = "0.1.0"
+description = "The platform utilises an asynchronous decoupled architecture to execute background investigations, stream network telemetry, and compile raw data into a clean, human-readable visual intelligence dossier."
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "django==6.0.7",
+    "django-stubs>=6.1.2",
+    "fastapi==0.140.0",
+    "httpx>=0.29.0",
+    "maigret==0.6.3",
+    "pydantic==2.13.4",
+    "requests==2.34.2",
+    "uvicorn==0.51.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.161.5",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.16.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "core", "api"]
+testpaths = ["tests"]
+
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+addopts = [
+    "--cov=.",
+    "--cov-report=term-missing",
+]
+
+filterwarnings = [
+    "ignore::DeprecationWarning"
+]

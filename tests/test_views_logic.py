@@ -4,7 +4,7 @@ import pytest #noqa
 from hypothesis import given, strategies as st
 
 def clean_path_logic(username_input):
-    """The exact normalization snippet inside your views.py."""
+    """The exact normalisation snippet inside your views.py."""
     
     target_username = username_input.lower().strip()
     return f"report_{target_username}_simple.json"
@@ -48,7 +48,7 @@ def mock_view_data_extractor(raw_json):
 
 
 @given(st.text(min_size=1))
-def test_filename_normalization_is_always_lowercase(raw_username):
+def test_filename_normalisation_is_always_lowercase(raw_username):
     """Ensures the filename compilation logic handles all variations."""
 
     filename = clean_path_logic(raw_username)
